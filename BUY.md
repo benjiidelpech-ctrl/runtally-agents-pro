@@ -1,11 +1,9 @@
-# Sales are not open yet
+# Buy RunTally Agents Pro · US$9 once
 
-**You have not been charged.** We did not ask for any payment details.
+[Continue to secure checkout · US$9](https://buy.stripe.com/3cI8wRgfWeYR1tXbvNbII01)
 
-RunTally Agents Pro will cost US$9 once. Before opening sales, we want to know whether enough people would buy it.
+One payment. No subscription. Single user. Checkout is hosted by Stripe; no payment is taken on this page.
 
-**Would you have bought it today?** Add a 👍 to [this issue](https://github.com/benjiidelpech-ctrl/runtally-agents-pro/issues/1). If something stopped you, tell us there. Your reply will be public.
-
-Need an answer now? The [free checker](https://github.com/benjiidelpech-ctrl/runtally-agents) checks one session at a time.
+Your agent logs stay on your machine. Need to check one session first? Use the [free checker](https://github.com/benjiidelpech-ctrl/runtally-agents).
 
 [Back to RunTally Agents Pro](README.md)
