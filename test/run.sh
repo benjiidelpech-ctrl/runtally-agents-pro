@@ -31,15 +31,16 @@ check_sha256() {
   check_eq "$label" "$actual" "$expected"
 }
 
-check_sha256 "BUY.md matches reviewed SHA-256" BUY.md '0781de7fcb1ae3ab388391eb95eaa6f43f06456928c7d4cf3cd43d78a2eef6c6'
-check_sha256 "README.md matches reviewed SHA-256" README.md 'af8284f11639dcead9ca566088c349bc37be25160a54cc5ca84ce28cb5697fe9'
+check_sha256 "BUY.md matches reviewed SHA-256" BUY.md '014ec968b7a37c7106740c30f594e7c26d0d99f838cde280b5ac21c06a4968b5'
+check_sha256 "README.md matches reviewed SHA-256" README.md '1a91b31828bc5689ec6deaead7a309e8c10fc78c31240048dfac46174fb5f132'
 
-stripe_urls=$(grep -ohiE 'https?://[A-Za-z0-9.-]*stripe\.com[^ )]*' README.md BUY.md | sort -u)
+stripe_urls=$(grep -ohiE 'https?://[A-Za-z0-9.-]*stripe\.com[^ )]*' README.md BUY.md LICENSE | sort -u)
 check_eq "only authorized Stripe payment link" "$stripe_urls" 'https://buy.stripe.com/3cI8wRgfWeYR1tXbvNbII01'
-external_urls=$(grep -ohiE 'https?://[A-Za-z0-9.-]+[^ )]*' README.md BUY.md | sort -u)
+external_urls=$(grep -ohiE 'https?://[A-Za-z0-9.-]+[^ )]*' README.md BUY.md LICENSE | sort -u)
 expected_urls=$(printf '%s\n' \
   'https://buy.stripe.com/3cI8wRgfWeYR1tXbvNbII01' \
   'https://github.com/benjiidelpech-ctrl/runtally-agents' \
+  'https://github.com/benjiidelpech-ctrl/runtally-agents-pro/issues' \
   'https://github.com/benjiidelpech-ctrl/runtally-agents/tree/main/claude' \
   'https://runtally-tools.bdelpech.chatgpt.site/?via=cc-agents-pro' | sort -u)
 check_eq "only allowlisted external URLs" "$external_urls" "$expected_urls"
@@ -56,6 +57,10 @@ check "no email address" not_grep -qiE '[[:alnum:]._-]+@[[:alnum:]-]+\.[a-z]+' R
 counts=$(grep -oE '\| [0-9]+ \|$' README.md | tr -dc '0-9\n' | paste -sd+ -)
 check "counts are 1, 2 and 5, for eight sessions" counts_ok
 check "says a reply is not a finished task" grep -qF 'not a finished task' README.md
+check "Pro recursive batch limits are explicit" grep -qF '2,000 JSONL paths' README.md
+check "Pro GitHub retry scope is explicit" grep -qF 'latest 10 completed pull_request runs' README.md
+check "free and Pro offers are distinguished" grep -qF 'What remains free' README.md
+check "commercial license is summarized" grep -qF 'No resale or redistribution' BUY.md
 local_links=$(grep -ohE '\]\([^)]+\)' README.md BUY.md | sed 's/^](//; s/)$//' | grep -vE '^(https?://|#|mailto:)' | sort -u)
 while IFS= read -r f; do
   [ -n "$f" ] || continue
